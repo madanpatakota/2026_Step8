@@ -19,21 +19,14 @@ var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 app.MapOpenApi();
-
-
 app.Use((HttpContext context, RequestDelegate next) =>
 {
     var user = context.User;
-
-
     string userName = context.Request.Headers["UserName"];
-
     if(userName == "Madan")
     {
          var isAuthenticationBefore = context.User.Identity.IsAuthenticated;
-
         //WE need to prepare the Identity
-
         //Claims = userinfo
         var claims = new List<Claim>()
         {
@@ -42,8 +35,6 @@ app.Use((HttpContext context, RequestDelegate next) =>
             new Claim(ClaimTypes.Email , "madan@gmail.com"),
             new Claim(ClaimTypes.Country , "India")
         };
-
-
         var identity = new ClaimsIdentity(claims , "CustomAuthentication");
         context.User = new ClaimsPrincipal(identity);
 
