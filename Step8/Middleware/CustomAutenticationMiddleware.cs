@@ -19,11 +19,12 @@ namespace Step8.Middleware
         public async Task InvokeAsync(HttpContext context)
         {
             var user = context.User;
-            //string? userName = context.Request.Headers["UserName"];
 
-            string userName = "Madan";
+            string? CompanyName = context.Request.Headers["CompanyName"];
+
+            //string userName = "Madan";
             
-            if (userName == "Madan")
+            if (CompanyName == "Misard")
             {
                 var isAuthenticationBefore = context.User.Identity?.IsAuthenticated;
                 //WE need to prepare the Identity
