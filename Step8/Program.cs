@@ -1,3 +1,5 @@
+using System.Security.Claims;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -18,6 +20,38 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 app.MapOpenApi();
 
+
+app.Use((HttpContext context, RequestDelegate next) =>
+{
+    var user = context.User;
+
+
+    string userName = context.Request.Headers["UserName"];
+
+    if(userName == "Madan")
+    {
+         var isAuthenticationBefore = context.User.Identity.IsAuthenticated;
+
+        //WE need to prepare the Identity
+
+        //Claims = userinfo
+        var claims = new List<Claim>()
+        {
+            new Claim(ClaimTypes.Name , "Madan"),
+            new Claim(ClaimTypes.HomePhone , "72041850##"),
+            new Claim(ClaimTypes.Email , "madan@gmail.com"),
+            new Claim(ClaimTypes.Country , "India")
+        };
+
+
+        var identity = new ClaimsIdentity(claims , "CustomAuthentication");
+        context.User = new ClaimsPrincipal(identity);
+
+        var isAuthenticationAfter = context.User.Identity.IsAuthenticated;
+    }
+    return next(context);
+});
+ 
 
 // Enable Swagger JSON document generation.
 app.UseSwagger();
