@@ -1,4 +1,6 @@
-﻿using System.Security.Claims;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using System.Security.Claims;
 
 namespace Step8.Middleware
 {
@@ -17,7 +19,10 @@ namespace Step8.Middleware
         public async Task InvokeAsync(HttpContext context)
         {
             var user = context.User;
-            string? userName = context.Request.Headers["UserName"];
+            //string? userName = context.Request.Headers["UserName"];
+
+            string userName = "Madan";
+            
             if (userName == "Madan")
             {
                 var isAuthenticationBefore = context.User.Identity?.IsAuthenticated;
@@ -31,7 +36,14 @@ namespace Step8.Middleware
                         new Claim(ClaimTypes.Country , "India")
                     };
                 var identity = new ClaimsIdentity(claims, "CustomAuthentication");
-                context.User = new ClaimsPrincipal(identity);
+                
+                //context.User = new ClaimsPrincipal(identity);
+                
+                var principal = new ClaimsPrincipal(identity);
+
+                await context.SignInAsync(principal);
+
+                context.User = principal;
 
                 var isAuthenticationAfter = context.User.Identity?.IsAuthenticated;
             }

@@ -9,6 +9,7 @@ builder.Services.AddControllers();
 // Discover API endpoint information.
 builder.Services.AddEndpointsApiExplorer();
 
+builder.Services.AddAuthentication().AddCookie();
 
 // Register Swagger document generation services.
 builder.Services.AddSwaggerGen();
