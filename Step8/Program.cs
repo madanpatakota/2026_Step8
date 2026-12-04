@@ -10,11 +10,13 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllers();
 
 builder.Services.AddScoped<IAuthenticationCookieService, AuthenticationCookieService>();
+builder.Services.AddScoped<IAuthenticationJWTService , AuthenticationJWTService>();
 
 // Discover API endpoint information.
 builder.Services.AddEndpointsApiExplorer();
 
-builder.Services.AddAuthentication().AddCookie();
+//builder.Services.AddAuthentication().AddCookie();
+builder.Services.AddAuthentication().AddJwtBearer();
 
 // Register Swagger document generation services.
 builder.Services.AddSwaggerGen();
@@ -65,15 +67,21 @@ app.UseHttpsRedirection();
 app.UseAuthentication();   // isauthenticated = true
 
 
-
 //else
 //isauthenticated = false
 //no need to again trigger this middleware.
 //if the user isauthenticated no need to again trigger middleware
+//app.UseWhen(
+//    (context) => context.User.Identity?.IsAuthenticated != true, 
+//    app => { 
+//        app.UseMiddleware<CustomAutenticationMiddleware>(); 
+//    });
+
 app.UseWhen(
-    (context) => context.User.Identity?.IsAuthenticated != true, 
-    app => { 
-        app.UseMiddleware<CustomAutenticationMiddleware>(); 
+    (context) => context.User.Identity?.IsAuthenticated != true,
+    app =>
+    {
+        app.UseMiddleware<CustomAutenticationJWTMiddleware>();
     });
 
 

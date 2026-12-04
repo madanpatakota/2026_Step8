@@ -19,7 +19,8 @@ namespace Step8.Services
                         new Claim(ClaimTypes.Name , "Madan"),
                         new Claim(ClaimTypes.HomePhone , "72041850##"),
                         new Claim(ClaimTypes.Email , "madan@gmail.com"),
-                        new Claim(ClaimTypes.Country , "India")
+                        new Claim(ClaimTypes.Country , "India"),
+
                     };
 
             ClaimsIdentity identity = new ClaimsIdentity(claims, "CustomAuthentication");

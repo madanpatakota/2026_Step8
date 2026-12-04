@@ -28,5 +28,30 @@ namespace Step8.Controllers
 
         }
 
+
+
+        [HttpPost]
+        [Route("SignInJWT")]
+        public IActionResult SignInJWT([FromHeader] string userName)
+        {
+
+            // Check whether the user is already authenticated.
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                return Ok("User is already authenticated");
+            }
+
+            string token = Response.Headers["Authorization"].FirstOrDefault();
+
+            // Check whether token generation was successful.
+            if (string.IsNullOrEmpty(token))
+            {
+                return Unauthorized("Invalid username");
+            }
+
+            return Ok(new { AccessToken = token });
+
+        }
+
     }
 }
