@@ -55,7 +55,27 @@ app.UseSwaggerUI();
 app.UseHttpsRedirection();
 
 
-app.UseMiddleware<CustomAutenticationMiddleware>();
+//if
+//if user is having the valid cookie i mean isauthetinatoin is true
+app.UseAuthentication();   // isauthenticated = true
+
+
+
+//else
+//isauthenticated = false
+//no need to again trigger this middleware.
+//if the user isauthenticated no need to again trigger middleware
+app.UseWhen(
+    (context) => context.User.Identity?.IsAuthenticated != true, 
+    app => { 
+        app.UseMiddleware<CustomAutenticationMiddleware>(); 
+    });
+
+
+
+//app.UseMiddleware<CustomAutenticationMiddleware>();
+
+
 
 app.MapControllers();
 
