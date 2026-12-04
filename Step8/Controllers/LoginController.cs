@@ -16,11 +16,15 @@ namespace Step8.Controllers
             {
                 return Unauthorized("Invalid username");
             }
+            string cookie = HttpContext.Request.Cookies[".AspNetCore.Cookies"];
 
+            //"
             // Update the current HTTP request header.
             //Its very very very very very important......
             //HttpContext.Request.Headers["CompanyName"] = "Misard";
-            return Ok("Please Pass the 'CompanyName = Misard' as a Request header while connecting to the apis");
+            return Ok(cookie);
+
+            //return Ok("Please Pass the 'CompanyName = Misard' as a Request header while connecting to the apis");
 
         }
 

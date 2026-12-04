@@ -1,4 +1,6 @@
+using Step8.Interfaces;
 using Step8.Middleware;
+using Step8.Services;
 using System.Security.Claims;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -6,6 +8,9 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 
 builder.Services.AddControllers();
+
+builder.Services.AddScoped<IAuthenticationCookieService, AuthenticationCookieService>();
+
 // Discover API endpoint information.
 builder.Services.AddEndpointsApiExplorer();
 

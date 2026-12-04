@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Step8.Interfaces;
 using System.Security.Claims;
 
 namespace Step8.Middleware
@@ -7,47 +8,30 @@ namespace Step8.Middleware
     public class CustomAutenticationMiddleware
     {
         private readonly RequestDelegate _next;
+        //private readonly IAuthenticationCookieService _cookieAuthenticateService;
 
         // Constructor receives the next middleware in the pipeline.
         public CustomAutenticationMiddleware(RequestDelegate next)
         {
             _next = next;
+            //_cookieAuthenticateService = cookieAuthenticateService;
         }
 
-
         // Executes for every incoming HTTP request.
-        public async Task InvokeAsync(HttpContext context)
+        public async Task InvokeAsync(HttpContext context , IAuthenticationCookieService _cookieAuthenticateService)
         {
             var user = context.User;
 
             string? CompanyName = context.Request.Headers["CompanyName"];
 
-            //string userName = "Madan";
-            
-            if (CompanyName == "Misard")
-            {
-                var isAuthenticationBefore = context.User.Identity?.IsAuthenticated;
-                //WE need to prepare the Identity
-                //Claims = userinfo
-                var claims = new List<Claim>()
-                    {
-                        new Claim(ClaimTypes.Name , "Madan"),
-                        new Claim(ClaimTypes.HomePhone , "72041850##"),
-                        new Claim(ClaimTypes.Email , "madan@gmail.com"),
-                        new Claim(ClaimTypes.Country , "India")
-                    };
-                var identity = new ClaimsIdentity(claims, "CustomAuthentication");
-                
-                //context.User = new ClaimsPrincipal(identity);
-                
-                var principal = new ClaimsPrincipal(identity);
+            ClaimsPrincipal? principal = _cookieAuthenticateService.Authenticate(CompanyName);
 
-                await context.SignInAsync(principal);
+            await context.SignInAsync(principal);
 
-                context.User = principal;
+            context.User = principal;
 
-                var isAuthenticationAfter = context.User.Identity?.IsAuthenticated;
-            }
+            var isAuthenticationAfter = context.User.Identity?.IsAuthenticated;
+
             await _next(context);
         }
 
