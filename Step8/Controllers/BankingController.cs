@@ -11,7 +11,11 @@ namespace Step8.Controllers
         [Route("GetAccountBalance")]
         public IActionResult GetAccountBalance()
         {
+            // cookie is avaible or not ??
+            var cookie = HttpContext.Request.Cookies[".AspNetCore.Cookies"];
+           
             var isAuthetniction = HttpContext.User.Identity.IsAuthenticated;
+
 
             if (isAuthetniction)
             {
@@ -83,10 +87,10 @@ namespace Step8.Controllers
                 CliamType = claim.Type,
                 CliamValue = claim.Value,
             }).ToList();
-            
+
             return Ok(claims);
 
-            
+
         }
 
 
