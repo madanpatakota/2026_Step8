@@ -26,7 +26,10 @@ namespace Step8.Middleware
 
             ClaimsPrincipal? principal = _cookieAuthenticateService.Authenticate(CompanyName);
 
-            await context.SignInAsync(principal);
+            await context.SignInAsync(principal);   //create cookie
+
+            //await context.SignOutAsync(principal);  //delete cookie
+
 
             context.User = principal;
 
